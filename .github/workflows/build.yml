@@ -1,0 +1,12 @@
+name: build-pat-signer
+on: [workflow_dispatch]
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - run: swiftc -O -target arm64-apple-macos14.0 pat_signer.swift -o pat_signer
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pat_signer
+          path: pat_signer
